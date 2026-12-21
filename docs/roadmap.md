@@ -18,6 +18,8 @@ Faz 2D  Deneysel karşılaştırma
 
 Faz 1'de firmware, yürüyüş ve IK upstream'den hazır gelir (bkz. [architecture.md](architecture.md)). Faz 1'in işi doğru kurulum, kalibrasyon, ölçüm ve karşılaştırmadır.
 
+Güncel durum: [progress.md](progress.md).
+
 ## Faz 1A – Elektronik Devreye Alma ve Tek Bacak
 
 Donanım: Raspberry Pi 5, Servo 2040, 3 × MG996R, 3 × F686ZZ, 6 V laboratuvar güç kaynağı. Adımlar: [setup.md](setup.md), bağlantılar: [wiring.md](wiring.md).

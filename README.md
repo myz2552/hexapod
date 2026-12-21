@@ -74,6 +74,7 @@ Raspberry Pi ayarları, firmware derleme/yükleme ve kalibrasyon: [kurulum](docs
 - [Sistem mimarisi](docs/architecture.md): modüller ve davranış akışı
 - [Yol haritası](docs/roadmap.md): Faz 1A–2D geliştirme planı
 - [Donanım](docs/hardware.md): kesinleşmiş ve TBD donanım listesi
+- [İlerleme durumu](docs/progress.md): tamamlananlar ve sıradakiler
 - [Kurulum](docs/setup.md): Pi ayarları, firmware, kalibrasyon, ilk ayağa kalkma
 - [Bağlantılar](docs/wiring.md): UART, güç zinciri, kanal ataması, ilk açılış sırası
 - [CAD referansı](docs/cad-reference.md): mekanik parçalar, değiştirilen parçalar ve lisans notları
@@ -92,4 +93,4 @@ software/      Pi tarafı kendi yazılımımız: bringup, Faz 2'de vision ve dec
 
 ## Durum
 
-Proje başlangıç aşamasındadır. Yürüyüş yazılımı upstream'den hazır gelir, ancak bu robotta henüz donanımda doğrulanmamıştır. YOLO ve PUSH/AVOID davranışları henüz uygulanmamıştır.
+Mekanik montaj tamamlandı, Servo 2040'a firmware yüklendi. Sırada Raspberry Pi kurulumu, güç bağlantıları, servo kalibrasyonu ve ilk ayağa kalkma var. Yürüyüş yazılımı upstream'den hazır gelir, ancak bu robotta henüz donanımda doğrulanmamıştır. YOLO ve PUSH/AVOID davranışları henüz uygulanmamıştır. Ayrıntılar: [ilerleme durumu](docs/progress.md).

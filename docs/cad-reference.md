@@ -24,11 +24,11 @@ Mekanik tasarım [ggldnl/H-0996-Hardware](https://github.com/ggldnl/H-0996-Hardw
 | tibia | 6 |
 | bracket_A | 18 |
 | bracket_B | 18 |
-| servo_mod | 18 |
+| servo_mod | 0 (basılmadı: orijinal servo kapaklarına delik açıldı, bkz. [hardware.md](hardware.md#rulman-yataklaması)) |
 | battery_mount | 1 (Hobbywing UBEC'ler için uyarlanacak) |
 | electronics_mount | 1 |
 
-Tek bacak testi için: femur 1, tibia 1, bracket_A 3, bracket_B 3, servo_mod 3.
+Tek bacak testi için: femur 1, tibia 1, bracket_A 3, bracket_B 3.
 
 ## Projeye göre değiştirilecek parçalar
 

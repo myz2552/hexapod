@@ -174,3 +174,32 @@ Sonuç:
 - Lisans: firmware ve controller GPL-3.0, mekanik tasarım CERN-OHL-W-2.0'dır. Lisans metinleri ilgili klasörlerde korunur; yorumların çevrilmesi gibi değişiklikler klasör README'lerinde belirtilmiştir.
 - Upstream'deki yeni sürümler otomatik gelmez; elle incelenip aktarılır (bkz. [setup.md](setup.md#upstreamden-güncelleme-almak)).
 
+## 2026-12-21: Rulman yataklaması için orijinal servo kapaklarına delik
+
+Durum: Kabul edildi
+
+Bağlam:
+Upstream, F686ZZ rulmanı servonun orijinal alt kapağı yerine basılan `servo_mod` parçasıyla tutar. Bu parça 18 adet basılmalı ve her servonun alt kapağı değiştirilmelidir.
+
+Karar:
+`servo_mod` basılmadı. MG996R'lerin orijinal alt kapaklarına F686ZZ için Ø13,0 mm delik açıldı (atölye desteğiyle). Delik konumu upstream `servo_mod.step` modelinden ölçüldü: genişlikte ortada, çıkış mili tarafındaki uçtan ~9,8 mm içeride (ayrıntı: [hardware.md](hardware.md#rulman-yataklaması)).
+
+Sonuç:
+- Baskı ve montaj süreci kısaldı.
+- Rulmanın orijinal kapakta servo içine ne kadar girdiği ve servo kartına temas edip etmediği kontrol edilmelidir; upstream de rulmanla kart arasına kapton bant koyar.
+- Deliğin çıkış mili ekseninde olmaması bracket'i yanlamasına zorlar; ilk testlerde eklemlerin sıkışmadan döndüğü kontrol edilir.
+
+## 2026-12-21: İki UBEC'in bataryaya XT60 Y-kablosuyla bağlanması
+
+Durum: Kabul edildi
+
+Bağlam:
+Bataryanın tek XT60 çıkışı vardır; iki UBEC'in girişleri paralel bağlanmalıdır. Upstream girişleri birbirine lehimler.
+
+Karar:
+Her UBEC girişine bir XT60 erkek soket lehimlenir ve ikisi bir XT60 paralel Y-kablosuyla (1 erkek → 2 dişi, 12 AWG) bataryaya bağlanır. Sigorta kullanılırsa batarya ile Y-kablosu arasına konur.
+
+Sonuç:
+- UBEC'ler lehim bozulmadan ayrı ayrı takılıp çıkarılabilir ve test edilebilir; kalibrasyonda yalnızca servo UBEC'i bağlanabilir.
+- Lehimle birleştirmeye göre birkaç konnektör ve biraz daha yer gerekir.
+
