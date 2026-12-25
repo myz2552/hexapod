@@ -12,14 +12,12 @@ Donanım upstream [H-0996-Hardware](https://github.com/ggldnl/H-0996-Hardware) m
 | 2S LiPo (7,4 V), XT60 | 1 | Batarya | — |
 | Hobbywing UBEC 10A V2-Car (HW30603003) | 1 | Servo hattı, **6,0 V**. Giriş 2–6S, 10 A sürekli / 15 A tepe, çıkış 6,0 / 7,4 / 8,4 V seçilebilir, açma/kapama anahtarı | Upstream: iki kanallı 8 A UBEC |
 | Hobbywing UBEC 5A V2-Air (HW30607000) | 1 | Raspberry Pi 5 + Servo 2040 lojik, **5,0 V**. Giriş 2–8S, 5 A sürekli / 15 A tepe, çıkış 5,0 / 6,0 / 7,4 V seçilebilir | Upstream: iki kanallı 8 A UBEC |
-| 25 A bıçak sigorta + kablolu yuva | 1 | Batarya ile UBEC girişleri arası koruma | Upstream'de yok; önerilir |
 
 ## Kablolama (PCB'siz kurulum)
 
 | Parça | Not |
 | --- | --- |
-| XT60 erkek soket | 2 adet: her UBEC girişine bir tane |
-| XT60 paralel Y-kablosu (1 erkek → 2 dişi, 12 AWG) | Bataryanın tek çıkışını iki UBEC'e dağıtır |
+| XT60 erkek soket | 1 adet: iki UBEC'in giriş kabloları bu sokete birlikte lehimlenir |
 | 2,54 mm tek sıra erkek pin başlığı | Servo 2040 alt kenarı (5V, −, 3V3, SDA, SCL) |
 | 14 AWG ve 18–20 AWG silikon kablo, makaron | Güç hatları |
 | Servo uzatma kabloları | Arka bacaklar Servo 2040'a yetişmez |
@@ -32,18 +30,21 @@ Donanım upstream [H-0996-Hardware](https://github.com/ggldnl/H-0996-Hardware) m
 
 | Bileşen | Adet | Not |
 | --- | --- | --- |
-| 3B baskı parçalar | base 1, top_stiffeners 1, bottom_stiffeners 1, femur 6, tibia 6, bracket_A 18, bracket_B 18, battery_mount 1, electronics_mount 1 | PCB'siz kurulum için `electronics_mount` gerekir. `servo_mod` basılmadı (aşağıya bakın) |
-| F686ZZ rulman | 18 | Servo karşı tarafında eksen desteği. Orijinal MG996R alt kapaklarına açılan Ø13 mm deliğe oturur |
+| 3B baskı parçalar | base 1, top_stiffeners 1, bottom_stiffeners 1, femur 6, tibia 6, bracket_A 18, bracket_B 18, servo_mod 18, battery_mount 1 (değiştirilmiş), electronics_mount 1, ayak 6 (yeni) | Toplam 77 parça. PCB'siz kurulum için `electronics_mount` gerekir. Değiştirilen ve eklenen parçalar: [hardware/CAD/modified/](../hardware/CAD/modified/README.md) |
+| F686ZZ rulman | 18 | Servo karşı tarafında eksen desteği. Basılı `servo_mod` kapaklarının içine oturur |
+| Plastik kelepçe | birkaç adet | UBEC'leri `battery_mount` pencerelerine tutturmak için |
+| Çift taraflı bant | 6 parça | Ayakların altında, kaymayı önlemek için |
+| Elektrik bandı | — | 18 servonun hepsinde servo kartı ile rulman arasında yalıtım (aşağıya bakın) |
 | M3 vida | ~92 | |
 | M3 heat-set insert | ~92 | Baskı delikleri Ø4,5 mm olduğu için OD 5 mm, L 4 mm kullanılır |
 | M2 vida + M2 heat-set insert | birkaç adet | Servo 2040'ı `electronics_mount`'a sabitlemek için (montaj delikleri 2,7 mm) |
 
 ### Rulman yataklaması
 
-Upstream, servonun alt kapağı yerine F686ZZ'yi tutan basılı `servo_mod` parçasını kullanır. Biz orijinal MG996R alt kapaklarına Ø13,0 mm delik açtık:
+Upstream'deki gibi her servonun orijinal alt kapağı yerine basılı `servo_mod` parçası takıldı; F686ZZ rulman bu kapağın içine oturur. 18 servonun hepsinde `servo_mod` kullanılır.
 
-- Delik merkezi genişlik yönünde ortada; uzunluk yönünde çıkış mili tarafındaki uçtan yaklaşık 9,8 mm içeride (40 mm'lik dış hattan). Vida deliklerine göre: mil tarafındaki iki köşe vidasının ortasından kapağın ortasına doğru 7,5 mm.
-- Değerler upstream `servo_mod.step` modelinden ölçüldü; delik, servonun çıkış mili ekseninin tam altına gelmelidir.
+- Önce orijinal alt kapaklara Ø13 mm delik açma yöntemi denendi (bkz. [decisions.md](decisions.md), 2026-12-21); son montajda bunun yerine `servo_mod` kullanıldı (2026-12-25).
+- Rulman ile servo kartı arasında kısa devre olmaması için 18 servonun hepsinde kartın üzerine elektrik bandı yapıştırıldı. İhtiyaç, ilk alınan 3 MG996R'nin iç yapısının sonradan alınan 15 servodan farklı çıkmasıyla fark edildi. Upstream de rulman ile kart arasına kapton bant koyar.
 
 ## Tek bacak testi
 

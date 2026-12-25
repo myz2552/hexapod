@@ -176,7 +176,9 @@ Sonuç:
 
 ## 2026-12-21: Rulman yataklaması için orijinal servo kapaklarına delik
 
-Durum: Kabul edildi
+Durum: Değiştirildi
+
+> Bu karar 2026-12-25 tarihli "Rulman yataklamasında basılı servo_mod" kararıyla değiştirilmiştir. Kayıt karar geçmişi olarak korunur.
 
 Bağlam:
 Upstream, F686ZZ rulmanı servonun orijinal alt kapağı yerine basılan `servo_mod` parçasıyla tutar. Bu parça 18 adet basılmalı ve her servonun alt kapağı değiştirilmelidir.
@@ -191,7 +193,9 @@ Sonuç:
 
 ## 2026-12-21: İki UBEC'in bataryaya XT60 Y-kablosuyla bağlanması
 
-Durum: Kabul edildi
+Durum: Değiştirildi
+
+> Bu karar 2026-12-25 tarihli "İki UBEC girişinin tek XT60 sokete lehimlenmesi" kararıyla değiştirilmiştir. Kayıt karar geçmişi olarak korunur.
 
 Bağlam:
 Bataryanın tek XT60 çıkışı vardır; iki UBEC'in girişleri paralel bağlanmalıdır. Upstream girişleri birbirine lehimler.
@@ -203,3 +207,60 @@ Sonuç:
 - UBEC'ler lehim bozulmadan ayrı ayrı takılıp çıkarılabilir ve test edilebilir; kalibrasyonda yalnızca servo UBEC'i bağlanabilir.
 - Lehimle birleştirmeye göre birkaç konnektör ve biraz daha yer gerekir.
 
+## 2026-12-25: Rulman yataklamasında basılı servo_mod
+
+Durum: Kabul edildi
+
+Bağlam:
+2026-12-21'de F686ZZ rulmanlar için orijinal MG996R alt kapaklarına delik açılmasına karar verilmişti. Son montajda upstream'in basılı `servo_mod` parçası tercih edildi. İlk alınan 3 servonun iç yapısının sonradan alınan 15 servodan farklı olduğu da montaj sırasında görüldü.
+
+Karar:
+18 servonun hepsinde basılı `servo_mod` kullanılır; F686ZZ bu kapağın içine oturur. Rulman ile servo kartı arasında kısa devre olmaması için 18 servonun hepsinde kartın üzerine elektrik bandı yapıştırılır. Bu ihtiyaç, iç yapısı farklı olan ilk 3 servoda fark edildi.
+
+Sonuç:
+- Rulman, upstream'deki gibi çıkış mili ekseninde konumlanır.
+- Toplam baskı sayısı 18 parça artar.
+- Bir servo değiştirildiğinde yeni servonun kartına da bant yapıştırılmalıdır.
+
+## 2026-12-25: UBEC'lerin battery_mount'a kelepçeyle tutturulması
+
+Durum: Kabul edildi
+
+Bağlam:
+Upstream `battery_mount`, iki kanallı 8 A UBEC'in köşe vida deliklerine göre tasarlanmıştır. Kullandığımız Hobbywing 10A V2-Car ve 5A V2-Air daha küçük olduğu için bu deliklerle tutturulamaz.
+
+Karar:
+`battery_mount` taban plakasına iki adet 35 × 15 mm pencere açıldı ve UBEC'ler bu pencerelerden geçirilen plastik kelepçelerle tutturulur. Dosya: [hardware/CAD/modified/battery_mount_delikli.stl](../hardware/CAD/modified/battery_mount_delikli.stl).
+
+Sonuç:
+- UBEC'ler kolayca takılıp çıkarılabilir; bağlantı sağlamdır.
+- Parçanın geri kalanı upstream ile aynıdır.
+
+## 2026-12-25: Tibia ucuna ayak kapağı
+
+Durum: Kabul edildi
+
+Bağlam:
+Upstream tasarımda tibia ucu doğrudan zemine basar; bu, düz zeminde kaymaya yol açabilir.
+
+Karar:
+Her tibia ucuna basılı bir ayak kapağı takılır (6 adet, PETG) ve altına çift taraflı bant yapıştırılır. Dosya: [hardware/CAD/modified/ayak.stl](../hardware/CAD/modified/ayak.stl).
+
+Sonuç:
+- Zeminle temas yüzeyi büyür ve kayma azalır.
+- Kapak tibia ucunu biraz uzatır; kinematikteki tibia uzunluğu (`kinematics.legs.tibia`) gerekirse ölçülerek güncellenir.
+- Bant zamanla aşınır ve yenilenmesi gerekir.
+
+## 2026-12-25: İki UBEC girişinin tek XT60 sokete lehimlenmesi
+
+Durum: Kabul edildi
+
+Bağlam:
+2026-12-21'de iki UBEC'in bataryaya XT60 Y-kablosuyla bağlanması planlanmıştı. Kurulumda Y-kablosu kullanılmadı.
+
+Karar:
+İki UBEC'in giriş kabloları tek bir XT60 erkek sokete birlikte lehimlendi: kırmızı teller + ucuna, siyah teller − ucuna. Batarya bu sokete takılır.
+
+Sonuç:
+- Konnektör sayısı ve kablo boyu azalır; bağlantı upstream'deki gibi lehimlidir.
+- UBEC'ler ayrı ayrı çıkarılamaz; kalibrasyonda iki UBEC birlikte enerjilenir. Servoların gücü UBEC S'nin anahtarıyla kesilir.

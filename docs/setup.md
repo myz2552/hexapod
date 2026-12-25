@@ -18,10 +18,10 @@ Bilgisayara [Raspberry Pi Imager](https://www.raspberrypi.com/software/) kurun. 
 2. **Edit Settings / OS customisation:**
    - Hostname: `hexapod`
    - Kullanıcı adı ve şifre
-   - Wi-Fi: ağ adı, şifre, ülke **TR**. Kullanıcı adı isteyen okul ağları (eduroam) burada çalışmayabilir; ilk kurulumda telefon hotspot'u kullanın.
+   - Wi-Fi: ağ adı, şifre, ülke **TR**. Bizim kurulumumuzda Pi ne eduroam'a ne de telefon hotspot'una bağlandı; ev modeminin ağı kullanıldı. `hexapod.local` adı çözümlenmezse veya modemin adresini gösterirse Pi'nin IP adresini modemin arayüzünden ya da bilgisayarda `arp -a` çıktısındaki Raspberry Pi MAC önekleriyle (`2c-cf-67`, `d8-3a-dd`) bulun.
    - Saat dilimi Europe/Istanbul, klavye `tr`
    - Services: **Enable SSH**, password authentication
-3. Kartı Pi'ye takıp açın (ilk açılış 2–3 dakika).
+3. Kartı Pi'ye takıp açın (ilk açılış 2–3 dakika). microSD kart yerine USB bellek de kullanılabilir; Pi 5 USB bellekten de açılır.
 
 Bilgisayardan bağlanmak için [VS Code](https://code.visualstudio.com/) ve **Remote - SSH** eklentisi (Extensions: "Remote - SSH", Microsoft): sol alttaki `><` → Connect to Host → `kullanici@hexapod.local`. Bilgisayar ve Pi aynı ağda olmalı. Python eklentisi isteğe bağlıdır; Pi'ye bağlıyken "Install in SSH" ile Pi tarafına kurulur.
 

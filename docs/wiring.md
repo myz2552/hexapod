@@ -1,6 +1,6 @@
 # Bağlantılar
 
-Elektronik mimari upstream [H-0996](https://github.com/ggldnl/H-0996-Hardware) ile aynıdır: tek bir Pimoroni Servo 2040, 2S LiPo ve iki UBEC. Upstream'in özel PCB'si kullanılmaz; kablolama elle yapılır. Farklar yalnızca UBEC modelleri ve önerilen ana sigortadır.
+Elektronik mimari upstream [H-0996](https://github.com/ggldnl/H-0996-Hardware) ile aynıdır: tek bir Pimoroni Servo 2040, 2S LiPo ve iki UBEC. Upstream'in özel PCB'si kullanılmaz; kablolama elle yapılır. Farklar UBEC modelleri ve bataryaya bağlantı şeklidir.
 
 ## Uyarılar
 
@@ -61,26 +61,23 @@ Raspberry Pi 5 (kendi adaptörü) ──UART + 5V + GND──► Servo 2040 ─�
 ## Tam robot (bataryayla)
 
 ```text
-2S LiPo ── (25 A sigorta) ── XT60 Y-kablosu ──┬──► UBEC S: Hobbywing 10A V2-Car (6,0 V, kendi anahtarı) ──► Servo 2040 klemensi ──► 18 × MG996R
-            (önerilir)       1 erkek → 2 dişi  │
-                                               └──► UBEC P: Hobbywing 5A V2-Air (5,0 V) ──► Raspberry Pi 5 pin 2 (5V) + pin 6 (GND)
-                                                                                   │
-                                                                                   └── pin 4 (5V) ──► Servo 2040 5V pini (UART kablosu)
+2S LiPo ── XT60 (erkek soket, iki UBEC girişi birlikte lehimli) ──┬──► UBEC S: Hobbywing 10A V2-Car (6,0 V, kendi anahtarı) ──► Servo 2040 klemensi ──► 18 × MG996R
+                                                                  └──► UBEC P: Hobbywing 5A V2-Air (5,0 V) ──► Raspberry Pi 5 pin 2 (5V) + pin 6 (GND)
+                                                                                                               │
+                                                                                                               └── pin 4 (5V) ──► Servo 2040 5V pini (UART kablosu)
 Tüm eksiler ortaktır.
 ```
 
 | Hat | Parça | Kablo |
 | --- | --- | --- |
-| Batarya → (sigorta) → Y-kablosu | XT60 paralel Y-kablosu (1 erkek → 2 dişi); sigorta kullanılırsa iki ucu XT60 olan kısa bir sigortalı kablo | 12–14 AWG |
-| Y-kablosu → her UBEC girişi | Her UBEC'in açık giriş tellerine lehimlenen XT60 erkek soket (kırmızı +, siyah −) | UBEC'in kendi kablosu |
+| Batarya → iki UBEC girişi | Tek XT60 erkek soket; iki UBEC'in kırmızı giriş telleri + ucuna, siyah telleri − ucuna birlikte lehimlenir | UBEC'lerin kendi kabloları |
 | UBEC S çıkışı → Servo 2040 klemensi | Hobbywing 10A V2-Car, 6,0 V | 14–16 AWG, kısa |
 | UBEC P çıkışı → Pi pin 2 ve 6 | Hobbywing 5A V2-Air, 5,0 V | 18–20 AWG, kısa |
 | Pi → Servo 2040 (UART) | Dişi-dişi jumper + Qw/ST jumper kablosu | 22–26 AWG |
 
-- İki UBEC'in girişleri paralel bağlanır: + uçlar birlikte, − uçlar birlikte. Bunu XT60 Y-kablosu yapar; UBEC'ler ayrı ayrı takılıp çıkarılabilir. Sigorta kullanılırsa ayrılmadan önceki tek + hattına konur.
+- İki UBEC'in girişleri paralel bağlanır: + uçlar birlikte, − uçlar birlikte. Bu bağlantı XT60 soketin içinde, lehimle yapılır. Upstream de girişleri birbirine lehimler.
 - UBEC S'nin "SW" soketine kendi açma/kapama anahtarı takılır; anahtar kapalıyken çıkış yoktur.
 - UBEC çıkışları dişi servo fişidir. UBEC S'nin fişi kesilip kablo uçları Servo 2040'ın EXT +/− vida terminaline vidalanır; UBEC P'nin çıkışı Pi'nin GPIO pinlerine dişi jumper ile bağlanır.
-- **Sigorta upstream'de yoktur.** Upstream, Servo 2040'ın yazılımla akım kesmesine ve UBEC'lerin çıkış korumasına güvenir. Bu korumalar batarya ile UBEC girişleri arasındaki kabloyu korumaz; bu yüzden 25 A sigorta önerilir.
 - Servo hattının açma/kapama anahtarı UBEC S'nin kendi anahtarıdır. Pi hattında anahtar yoktur; tüm sistemi kapatmak için önce Pi'yi kapatın (`sudo shutdown now`), sonra XT60'ı çıkarın.
 - Raspberry Pi 5, GPIO 5 V pinlerinden beslendiğinde güç kaynağının 5 A verebildiğini bilemez. `/boot/firmware/config.txt` içine `usb_max_current_enable=1` eklenir. 5,0 V çıkışta kablo uzun veya inceyse Pi düşük voltaj uyarısı verebilir; kabloyu kısa tutun.
 - GPIO 5 V pinlerinde ters kutup koruması yoktur. Bağlamadan önce + ve −'yi kontrol edin.
@@ -90,9 +87,9 @@ Tüm eksiler ortaktır.
 Upstream yerleşimi korunur:
 
 - Batarya gövdenin altında, `battery_mount` üzerinde.
-- UBEC'ler `battery_mount`'ın iki yuvasında. Yuvalar upstream'in UBEC modeline göredir; Hobbywing modelleri için yuvalar ekip tarafından uyarlanacaktır (`hardware/CAD/modified/`, bkz. [cad-reference.md](cad-reference.md)).
+- UBEC'ler `battery_mount` üzerinde, taban plakasındaki iki pencereden geçirilen plastik kelepçelerle tutturulur (`hardware/CAD/modified/battery_mount_delikli.stl`, bkz. [cad-reference.md](cad-reference.md)).
 - Raspberry Pi 5 ve Servo 2040 gövdenin üstünde, `electronics_mount` üzerinde. Servo 2040 M2 vida ve M2 heat-set insert ile takılır.
-- Sigorta bataryaya olabildiğince yakın, UBEC S'nin anahtarı kolay erişilebilir yerde.
+- UBEC S'nin anahtarı kolay erişilebilir yerde.
 
 ## İlk açılış sırası
 

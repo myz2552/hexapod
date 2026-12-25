@@ -38,7 +38,7 @@ Geçiş ölçütü: Kart telemetri veriyor, 18 servonun darbe kalibrasyonu `cont
 
 - 6 bacağı ve 18 servoyu monte et; kanal atamasını [wiring.md](wiring.md#servo-kanal-ataması) tablosuna göre yap.
 - `battery_mount` yuvalarını Hobbywing UBEC'lere göre uyarla (`hardware/CAD/modified/`).
-- Güç sistemini kur: 2S LiPo, 25 A sigorta, UBEC S (6,0 V), UBEC P (5,0 V).
+- Güç sistemini kur: 2S LiPo, XT60 soket, UBEC S (6,0 V), UBEC P (5,0 V).
 - Robot destek üzerindeyken ayağa kalkmayı dene, `hardware.direction` ve `hardware.trim` değerlerini düzelt.
 - Yerde ayağa kalk, en yüksek akımı ve voltaj düşümünü kaydet (`software.bringup stand --log`).
 - Kamera yuvasını ve ön itme tamponunu tasarla.

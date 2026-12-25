@@ -48,8 +48,8 @@ Pi bağlanırken robot config'inin içeriğini karta gönderir (provisioning). A
 ## Güç
 
 ```text
-2S LiPo ── 25 A sigorta ─┬─► UBEC S (Hobbywing 10A V2-Car, 6,0 V) ──► Servo 2040 klemensi ──► 18 × MG996R
-                         └─► UBEC P (Hobbywing 5A V2-Air, 5,0 V) ──► Raspberry Pi 5 ──► Servo 2040 lojik 5 V
+2S LiPo ── XT60 ─┬─► UBEC S (Hobbywing 10A V2-Car, 6,0 V) ──► Servo 2040 klemensi ──► 18 × MG996R
+                 └─► UBEC P (Hobbywing 5A V2-Air, 5,0 V) ──► Raspberry Pi 5 ──► Servo 2040 lojik 5 V
 ```
 
 Ayrıntılar ve uyarılar: [wiring.md](wiring.md).

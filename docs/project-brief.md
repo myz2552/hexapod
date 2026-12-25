@@ -10,7 +10,7 @@ Kapsam:
 
 - Elektronik ve hareket kontrolü upstream H-0996 ile aynıdır: Servo 2040 üzerinde upstream firmware (durum makinesi, yürüyüş, IK), Raspberry Pi 5 üzerinde upstream controller istemcisi (bkz. [architecture.md](architecture.md))
 - Faz 1A: Servo 2040 devreye alma, Pi ↔ kart UART bağlantısı, 18 servonun darbe kalibrasyonu, tek bacak testi
-- Faz 1B: 6 bacak, 18 × MG996R, güç sistemi (2S LiPo, sigorta, 2 × UBEC), yön/trim ayarı ve ayakta durma
+- Faz 1B: 6 bacak, 18 × MG996R, güç sistemi (2S LiPo, 2 × UBEC), yön/trim ayarı ve ayakta durma
 - Faz 1C: tripod ve wave yürüyüşü, ileri yürüme, dönme, durma ve iki yürüyüşün karşılaştırılması
 
 Başarı ölçütleri:

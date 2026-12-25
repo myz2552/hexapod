@@ -50,7 +50,7 @@ PUSH/AVOID eşikleri, akım ve IMU ölçüm düzeni deneylerden sonra belirlenec
 
 ## Güç
 
-Robot 2S LiPo ile çalışır. Bataryadan sonra 25 A sigorta ve iki UBEC vardır: Hobbywing 10A V2-Car (6,0 V) Servo 2040 üzerinden servoları, Hobbywing 5A V2-Air (5,0 V) Raspberry Pi 5'i besler; Servo 2040'ın lojik beslemesi Pi'den gelir. Servolar Raspberry Pi üzerinden beslenmez; GND referansı ortaktır. Tek bacak testlerinde servo hattı için laboratuvar güç kaynağı kullanılır. Ayrıntılar: [bağlantılar](docs/wiring.md).
+Robot 2S LiPo ile çalışır. İki UBEC'in giriş kabloları tek bir XT60 erkek sokete birlikte lehimlenmiştir ve bataryaya bu soketle bağlanır: Hobbywing 10A V2-Car (6,0 V) Servo 2040 üzerinden servoları, Hobbywing 5A V2-Air (5,0 V) Raspberry Pi 5'i besler; Servo 2040'ın lojik beslemesi Pi'den gelir. Servolar Raspberry Pi üzerinden beslenmez; GND referansı ortaktır. Tek bacak testlerinde servo hattı için laboratuvar güç kaynağı kullanılır. Ayrıntılar: [bağlantılar](docs/wiring.md).
 
 ## Hızlı Başlangıç
 
@@ -93,4 +93,4 @@ software/      Pi tarafı kendi yazılımımız: bringup, Faz 2'de vision ve dec
 
 ## Durum
 
-Mekanik montaj tamamlandı, Servo 2040'a firmware yüklendi. Sırada Raspberry Pi kurulumu, güç bağlantıları, servo kalibrasyonu ve ilk ayağa kalkma var. Yürüyüş yazılımı upstream'den hazır gelir, ancak bu robotta henüz donanımda doğrulanmamıştır. YOLO ve PUSH/AVOID davranışları henüz uygulanmamıştır. Ayrıntılar: [ilerleme durumu](docs/progress.md).
+Mekanik montaj ve elektrik bağlantıları tamamlandı. 18 servo kalibre edildi, her servo ayrı ayrı kontrol edilebiliyor ve robot ayağa kalkabiliyor. Sırada tripod ve wave yürüyüş testleri ile karşılaştırma var. Yürüyüş yazılımı upstream'den hazır gelir, ancak bu robotta henüz yürüyüşle doğrulanmamıştır. YOLO ve PUSH/AVOID davranışları henüz uygulanmamıştır. Ayrıntılar: [ilerleme durumu](docs/progress.md).
