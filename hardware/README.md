@@ -59,7 +59,7 @@ Yukarıdaki tüm bileşenler zorunludur. Yazarın tasarladığı [özel PCB'nin]
 
     Gerekenler hazır olunca M2 heat-set insert'leri `electronics_mount.stl`'deki küçük deliklere takın, iki kartı sabitleyin ve [firmware rehberine](../firmware/README.md#-bağlantı) göre bağlayın.
 
-> **Bizim kurulumumuz:** PCB'siz yolu kullanıyoruz. UBEC olarak Hobbywing UBEC 10A V2-Car (servolar, 6,0 V) ve Hobbywing UBEC 5A V2-Air (Pi, 5,0 V) kullanıyoruz; bu modeller `battery_mount` yuvalarına tam oturmadığı için parçayı uyarlıyoruz (`CAD/modified/`). Batarya ile UBEC'ler arasına ayrıca 25 A sigorta ekliyoruz. Ayrıntılar: [docs/hardware.md](../docs/hardware.md), [docs/wiring.md](../docs/wiring.md).
+> **Bizim kurulumumuz:** PCB'siz yolu kullanıyoruz. UBEC olarak Hobbywing UBEC 10A V2-Car (servolar, 6,0 V) ve Hobbywing UBEC 5A V2-Air (Pi, 5,0 V) kullanıyoruz; bu modeller `battery_mount` yuvalarına tam oturmadığı için parçayı uyarladık (`CAD/modified/`). Ayrıntılar: [docs/hardware.md](../docs/hardware.md), [docs/wiring.md](../docs/wiring.md).
 
 ## 🖨️ 3B baskı profili
 
