@@ -264,3 +264,22 @@ Karar:
 Sonuç:
 - Konnektör sayısı ve kablo boyu azalır; bağlantı upstream'deki gibi lehimlidir.
 - UBEC'ler ayrı ayrı çıkarılamaz; kalibrasyonda iki UBEC birlikte enerjilenir. Servoların gücü UBEC S'nin anahtarıyla kesilir.
+
+## 2026-12-26: Faz 2 algı yöntemi: kamera + mesafe sensörü ile ağırlık tahmini
+
+Durum: Kabul edildi
+
+Bağlam:
+Faz 2'de robotun önündeki nesneyi itip itmeyeceğine karar vermesi gerekiyor. Önceki plan YOLO çıktısından doğrudan görsel itilebilirlik tahmini yapmak ve özel bir veri seti eğitmekti. Tek kamerayla nesnenin uzaklığı, dolayısıyla boyutu ölçülemiyor.
+
+Karar:
+- Nesne tespiti için hazır COCO ağırlıklı YOLOv8n kullanılır; şu aşamada özel veri seti eğitilmez.
+- Kameranın yanına VL53L1X ToF mesafe sensörü eklenir (Pi I2C hattı).
+- İtilebilirlik fiziksel bir tahminle belirlenir: uzaklık + sınırlayıcı kutu → boyut, sınıfa göre şekil → hacim, sınıf başına boş/dolu etkin yoğunluk → kütle aralığı, gereken itme kuvveti ↔ robotun itme kapasitesi → PUSH / AVOID / BELİRSİZ.
+- Belirsiz durumda 2026-10-20 kararındaki kontrollü gövde temasıyla fiziksel doğrulama yapılır.
+
+Sonuç:
+- Kararın gerekçesi açıklanabilir ve her adım (boyut, kütle, karar) ayrı ölçülüp raporlanabilir.
+- Görüntü nesnenin içini göstermediği için kütle tek değer değil, aralıktır; boş/dolu belirsizliği fiziksel doğrulamayla giderilir.
+- COCO sınıfları test nesnelerini karşılamazsa özel veri setiyle eğitim yeniden değerlendirilir.
+- Ayrıntı: [perception.md](perception.md).

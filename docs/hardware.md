@@ -59,7 +59,8 @@ Upstream'deki gibi her servonun orijinal alt kapağı yerine basılı `servo_mod
 
 | Bileşen | Durum |
 | --- | --- |
-| Kamera modeli | TBD (Faz 2A) |
+| Kamera modeli | TBD (Faz 2A). Aday: Raspberry Pi Camera Module 3 |
+| Mesafe sensörü | VL53L1X ToF modülü (I2C, ~4 m menzil), kameranın yanında; Pi'nin I2C hattına bağlanır ([wiring.md](wiring.md#mesafe-sensörü-vl53l1x-faz-2)). Alternatif: çok bölgeli VL53L5CX (8×8) |
 | IMU modeli | TBD — Servo 2040'ın Qw/ST soketi UART için kullanıldığından IMU Pi'nin I2C hattına bağlanır |
 | Akım ölçümü | Servo 2040'ın kart üstü toplam akım ölçümü kullanılacak. Faz 2C kontrollü temas için yetmezse harici sensör (INA226 / INA260) eklenecek; deneylerden sonra belirlenecek |
 | Batarya kapasitesi | İlk yürüyüş akımı ölçüldükten sonra değerlendirilecek |

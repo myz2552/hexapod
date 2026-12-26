@@ -27,8 +27,10 @@ Kamera, YOLO ve engel kararı Faz 2'de ele alınacaktır.
 Kapsam:
 
 - Kamera yerleşimi, görüntü alma ve kayıt
-- YOLO ile nesne sınıfı ve görüntüde konumunun tespiti
-- Görsel itilebilirlik tahmini
+- Hazır COCO ağırlıklı YOLO ile nesne sınıfı ve görüntüde konumunun tespiti
+- Kameranın yanındaki VL53L1X mesafe sensörüyle nesneye uzaklığın ölçülmesi
+- Uzaklık ve görüntüden boyut, hacim ve (boş/dolu belirsizliğini içeren) kütle aralığı tahmini
+- Gereken itme kuvvetinin robotun itme kapasitesiyle karşılaştırılarak itilebilirlik kararı
 - Engel yok → FORWARD, itilebilir → PUSH, itilemez → AVOID davranışları
 - Görsel karar belirsizse ön tamponla kontrollü gövde teması
 - Kontrollü temasta servo güç hattı akımı + IMU + ilerleme bilgisiyle PUSH/AVOID kararının doğrulanması
@@ -36,11 +38,12 @@ Kapsam:
 
 Önceki standart olan "tek bacakla kısa itme testi" kaldırılmıştır. Fiziksel doğrulama yalnızca görsel karar belirsiz olduğunda yapılır ve bacakla değil, gövde/ön tamponla uygulanır. YOLO algılama güveni, nesnenin itilebilirlik olasılığından ayrı ele alınacaktır.
 
-PUSH/AVOID eşikleri, Servo 2040 akım ölçümünün yeterliliği (gerekirse INA226 / INA260), IMU modeli, YOLO modelinin son sürümü ve veri setinin kesin boyutu deneylerden sonra belirlenecektir.
+PUSH/AVOID eşikleri, Servo 2040 akım ölçümünün yeterliliği (gerekirse INA226 / INA260), IMU modeli, kamera modeli ve sınıf başına yoğunluk tablosu deneylerden sonra belirlenecektir. COCO sınıfları test nesnelerini karşılamazsa özel veri setiyle eğitim yeniden değerlendirilecektir.
 
 Başarı ölçütleri:
 
 - Kamera ve YOLO ile nesne tespiti çalışmalıdır.
+- Nesnenin uzaklığı, boyutu ve kütle aralığı tahmin edilebilmeli; tahmin hatası tartılan gerçek kütleyle ölçülmelidir.
 - Robot FORWARD, PUSH ve AVOID davranışlarını göstermelidir.
 - Belirsiz durumda kontrollü gövde teması ile karar doğrulanabilmelidir.
 - Görsel ve fiziksel veriler aynı denemeyle ilişkilendirilmelidir.

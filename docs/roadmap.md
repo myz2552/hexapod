@@ -7,13 +7,15 @@ Faz 1B  Tam platform ve ayakta durma
   ↓
 Faz 1C  Yürüyüş ve tripod / wave karşılaştırması
   ↓
-Faz 2A  Kamera + YOLO
+Faz 2A  Kamera + YOLO (COCO) + mesafe sensörü
   ↓
-Faz 2B  PUSH / AVOID
+Faz 2B  Boyut, hacim ve ağırlık tahmini
   ↓
-Faz 2C  Belirsiz durumda fiziksel doğrulama
+Faz 2C  İtilebilirlik kararı: PUSH / AVOID
   ↓
-Faz 2D  Deneysel karşılaştırma
+Faz 2D  Belirsiz durumda fiziksel doğrulama
+  ↓
+Faz 2E  Deneysel karşılaştırma
 ```
 
 Faz 1'de firmware, yürüyüş ve IK upstream'den hazır gelir (bkz. [architecture.md](architecture.md)). Faz 1'in işi doğru kurulum, kalibrasyon, ölçüm ve karşılaştırmadır.
@@ -55,24 +57,31 @@ Geçiş ölçütü: Robot bataryayla ayağa kalkıp kararlı şekilde ayakta dur
 
 Geçiş ölçütü: Robot iki yürüyüş tipiyle tekrarlanabilir şekilde yürüyor, dönüyor ve duruyor; karşılaştırma verisi kayıtlı.
 
-## Faz 2A – Kamera + YOLO
+## Faz 2A – Kamera + YOLO + Mesafe Sensörü
 
-- Kamerayı yerleştir ve görüntü akışını çalıştır.
-- Veri setini hazırla ve YOLO modelini eğit (model sürümü ve veri seti boyutu TBD).
+Yöntem: [perception.md](perception.md).
+
+- Kamerayı ve VL53L1X mesafe sensörünü kamera yuvasına yan yana, aynı yöne bakacak şekilde yerleştir. Sensör bağlantısı: [wiring.md](wiring.md#mesafe-sensörü-vl53l1x-faz-2).
+- Pi'de I2C'yi aç, sensörü `i2cdetect -y 1` ile doğrula (adres `0x29`).
+- Kamerayı satranç tahtası desenle kalibre et (OpenCV): odak uzaklığı ve bozulma katsayıları.
+- Hazır COCO ağırlıklı YOLOv8n'i Pi 5'te çalıştır (NCNN/ONNX, 320–416 px). Şu aşamada özel veri seti eğitilmez.
 - YOLO'nun Pi 5 üzerinde yürüyüşle birlikte çalışırken hızını ölç. Yürüyüş Servo 2040'ta çalıştığı için YOLO yükü yürüyüşün zamanlamasını etkilemez; yalnızca heartbeat'lerin 500 ms içinde gitmesi gerekir.
 
-Veri setinde yalnızca `obstacle` şeklinde tek sınıf kullanılmamalıdır. En azından nesne sınıfları ayrı tutulmalıdır, örneğin:
+Geçiş ölçütü: Robot önündeki nesnenin COCO sınıfını ve uzaklığını aynı anda veriyor.
 
-```text
-cardboard_box
-plastic_bottle
-sponge
-brick
-books
-fixed_structure
-```
+## Faz 2B – Boyut, Hacim ve Ağırlık Tahmini
 
-## Faz 2B – PUSH / AVOID
+- Sınırlayıcı kutu + uzaklık → genişlik ve yükseklik (pinhole modeli).
+- Sınıfa göre şekil varsayımı (silindir, prizma, küre) → hacim.
+- Sınıf başına boş ve dolu etkin yoğunluk tablosu → kütle aralığı `[m_min, m_max]`.
+- Test nesneleriyle doğrulama: nesneleri tart, ölçülen boyut ve kütleyi tahminle karşılaştır.
+
+Geçiş ölçütü: Test nesnelerinde boyut hatası ve gerçek kütlenin tahmini aralığa düşme oranı ölçülmüş.
+
+## Faz 2C – İtilebilirlik Kararı: PUSH / AVOID
+
+Kütle aralığından gereken itme kuvveti (`μ_nesne · m · g`) hesaplanır ve robotun itme kapasitesiyle (`μ_ayak · m_robot · g · k`) karşılaştırılır; kural [perception.md](perception.md#5-i̇tilebilirlik-kararı) içinde. Ayak–zemin ve nesne–zemin sürtünme katsayıları ölçülür.
+
 
 Robot şu davranışları gerçekleştirmelidir:
 
@@ -83,7 +92,7 @@ Robot şu davranışları gerçekleştirmelidir:
 | İtilemez | AVOID (etrafından dolaşma) | dönüş ve yanal hız |
 | Güvenli hareket mümkün değil | STOP/BACK | `stop()` veya negatif `vx` |
 
-## Faz 2C – Belirsiz Durumda Fiziksel Doğrulama
+## Faz 2D – Belirsiz Durumda Fiziksel Doğrulama
 
 ```text
 Düşük hızlı gövde teması
@@ -95,11 +104,12 @@ PUSH / AVOID
 
 Servo 2040 akım ölçümünün yeterliliği (gerekirse harici INA226 / INA260), IMU modeli ve PUSH/AVOID eşikleri deneylerden sonra belirlenecektir.
 
-## Faz 2D – Deneysel Karşılaştırma
+## Faz 2E – Deneysel Karşılaştırma
 
 Şunlar raporlanacaktır:
 
 - Detection accuracy
+- Boyut ve kütle tahmin hatası (tahmini aralık ↔ tartılan kütle)
 - Decision accuracy
 - Push success
 - Avoidance success

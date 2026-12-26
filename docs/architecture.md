@@ -5,7 +5,7 @@ Mekanik, elektronik ve hareket kontrolü [H-0996](https://github.com/ggldnl/H-09
 ## Genel Sistem
 
 ```text
-                     Kamera (Faz 2)
+          Kamera + VL53L1X mesafe sensörü (Faz 2)
                         │
                         ▼
               ┌──────────────────────┐
@@ -41,7 +41,7 @@ Mekanik, elektronik ve hareket kontrolü [H-0996](https://github.com/ggldnl/H-09
 | Seri protokol ve istemci | Pi | `controller/hexapod/` |
 | Robot yapılandırması ve kalibrasyon | Pi → karta gönderilir | `controller/hexapod/config/config.yml` |
 | Devreye alma, ayakta durma, yürüyüş kaydı | Pi | `software/bringup.py` |
-| Kamera, YOLO, karar | Pi | `software/vision`, `software/decision` (Faz 2) |
+| Kamera, mesafe sensörü, YOLO, boyut/ağırlık tahmini, karar | Pi | `software/vision`, `software/decision` (Faz 2, bkz. [perception.md](perception.md)) |
 
 Pi bağlanırken robot config'inin içeriğini karta gönderir (provisioning). Ardından yalnızca yüksek seviyeli komutlar yollar: ayağa kalk / otur, yürüyüş tipi, hız (vx, vy, dönüş), gövde pozu ve heartbeat. Kart telemetri olarak durum, odometri, servo hattı voltajı ve akımını döndürür.
 
@@ -71,24 +71,27 @@ Tripod ve wave yürüyüşü, karşılaştırma
 ## Faz 2 – Algı ve Engel Kararı
 
 ```text
-Kamera
-  ↓
-YOLO
-  ↓
-Nesne sınıfı + konumu
-  ↓
-Görsel itilebilirlik
-  ↓
-┌─────────────┬──────────────┐
-│             │              │
-PUSH        AVOID         BELİRSİZ
-│             │              │
-İt          Dolaş      Kontrollü temas
-                           ↓
-                Servo 2040 akımı + IMU + odometri
-                           ↓
-                      PUSH / AVOID
+Kamera ──► YOLO (COCO) ──► sınıf + kutu        VL53L1X ──► uzaklık
+                    │                                   │
+                    └──────────────┬────────────────────┘
+                                   ▼
+                    Boyut → hacim → kütle aralığı
+                    (sınıfa göre şekil, boş/dolu yoğunluk)
+                                   ▼
+                Gereken itme kuvveti ↔ robotun itme kapasitesi
+                                   ▼
+            ┌─────────────┬──────────────┐
+            │             │              │
+          PUSH         AVOID         BELİRSİZ
+            │             │              │
+           İt           Dolaş     Kontrollü temas
+                                         ↓
+                          Servo 2040 akımı + IMU + odometri
+                                         ↓
+                                    PUSH / AVOID
 ```
+
+Yöntemin ayrıntısı (formüller, karar kuralı): [perception.md](perception.md).
 
 Karar katmanı hareketi controller istemcisi üzerinden uygular: PUSH yavaş ileri hız, AVOID dönüş ve yanal hız, STOP/BACK sıfır veya geri hız. Belirsiz durumda robot ön tamponla düşük hızlı gövde teması yapar; Servo 2040'ın telemetrideki akım ölçümü, IMU ve odometri birlikte değerlendirilir. Güvenli hareket mümkün değilse robot STOP/BACK uygular.
 
@@ -100,9 +103,13 @@ Karar katmanı hareketi controller istemcisi üzerinden uygular: PUSH yavaş ile
 
 [hardware/](../hardware/README.md) klasöründeki parçalar PCB'siz kurulumla kullanılır: `electronics_mount` üzerinde Pi ve Servo 2040, `battery_mount` üzerinde batarya ve iki UBEC. Projeye özel değişiklikler: Hobbywing UBEC'ler için `battery_mount` yuvaları, kamera yuvası ve ön itme tamponu. Bkz. [cad-reference.md](cad-reference.md).
 
-### Kamera ve YOLO
+### Kamera, mesafe sensörü ve YOLO
 
-Görüntü alır; nesne sınıfı, görüntüdeki konum ve algılama güveni üretir. YOLO algılama güveni doğrudan itilebilirlik olarak kullanılmaz; görsel itilebilirlik tahmini ayrıca oluşturulur. Veri seti tek bir `obstacle` sınıfı yerine ayrı nesne sınıfları içerir. YOLO modelinin son sürümü TBD'dir.
+Kamera görüntüsünden hazır COCO ağırlıklı YOLOv8n ile nesne sınıfı, sınırlayıcı kutu ve algılama güveni üretilir; şu aşamada özel veri seti eğitilmez. Kameranın yanındaki VL53L1X ToF sensörü (Pi'nin I2C hattı) nesneye uzaklığı verir. YOLO algılama güveni doğrudan itilebilirlik olarak kullanılmaz.
+
+### Boyut ve ağırlık tahmini
+
+Kutu boyutu ve uzaklıktan nesnenin genişliği ve yüksekliği, sınıfa göre şekil varsayımıyla hacmi hesaplanır. Sınıf başına boş ve dolu etkin yoğunluk kullanılarak kütle tek bir değer yerine bir aralık olarak tahmin edilir; görüntü nesnenin içini göstermediği için bu aralık kararın belirsizliğini taşır.
 
 ### Fiziksel Doğrulama
 
@@ -110,7 +117,7 @@ Yalnızca görsel karar belirsiz olduğunda çalışır. Ön tamponla düşük h
 
 ### Karar
 
-Görsel itilebilirlik tahmini yeterince güvenliyse doğrudan PUSH veya AVOID seçer; belirsizse fiziksel doğrulama sonucunu kullanır. Engel yoksa FORWARD devam edilir.
+Kütle aralığından hesaplanan itme kuvveti, robotun itme kapasitesinin açıkça altındaysa PUSH, açıkça üstündeyse AVOID seçer; aralık sınırı kapsıyorsa, sınıf bilinmiyorsa veya algılama güveni düşükse fiziksel doğrulama sonucunu kullanır. Engel yoksa FORWARD devam edilir.
 
 ### Deney Kaydı
 

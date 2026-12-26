@@ -32,6 +32,21 @@ Upstream firmware UART1'i kullanır: GP20 (TX) ve GP21 (RX). Bu pinler Servo 204
 - Qw/ST soketinde 5 V yoktur; 5 V ayrı bir jumper kabloyla kartın 5V pinine gider. Pin yerini Pimoroni'nin Servo 2040 pinout'undan doğrulayın.
 - Yanıt gelmiyorsa ilk şüpheli TX/RX'in ters bağlanmasıdır.
 
+## Mesafe sensörü (VL53L1X, Faz 2)
+
+Sensör Raspberry Pi'nin I2C hattına bağlanır; Servo 2040'ın Qw/ST soketi UART için kullanıldığından oraya bağlanmaz.
+
+| VL53L1X modülü | Raspberry Pi 5 |
+| --- | --- |
+| VIN / VCC | Pin 1 (3,3 V) |
+| GND | Pin 14 (GND) |
+| SDA | Pin 3 (GPIO2, SDA) |
+| SCL | Pin 5 (GPIO3, SCL) |
+
+- Bu pinler UART (pin 8/10), Servo 2040 beslemesi ve UBEC P bağlantısıyla çakışmaz.
+- I2C `sudo raspi-config` → Interface Options → I2C ile açılır; sensör `i2cdetect -y 1` çıktısında `0x29` adresinde görünür.
+- IMU eklenirse aynı I2C hattını paylaşır (farklı adres).
+
 ## Servo kanal ataması
 
 Atama `controller/hexapod/config/config.yml` içindeki `hardware.pins` ile aynıdır. Yazılımdaki numaralar 0'dan başlar; kartın üzerindeki baskıda çıkışlar 1'den başlar.

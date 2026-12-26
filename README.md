@@ -21,22 +21,21 @@ controller + config         durum makinesi, yürüyüş, IK
 
 ## Faz 2 – Kamera, YOLO ve Engel Kararı
 
-Robot yürürken kameradan aldığı görüntü YOLO ile analiz edilecektir.
+Robot yürürken kameradan aldığı görüntü hazır COCO ağırlıklı YOLO ile analiz edilecek; kameranın yanındaki mesafe sensörü (VL53L1X) nesneye uzaklığı ölçecektir. Bu ikisinden nesnenin boyutu, hacmi ve tahmini ağırlığı hesaplanıp itilebilirlik kararı verilecektir (ayrıntı: [docs/perception.md](docs/perception.md)).
 
 Temel akış:
 
 ```text
-Kamera
+Kamera ──► YOLO (COCO) ──► nesne sınıfı + kutu
+VL53L1X ──► uzaklık
   ↓
-YOLO
+Boyut → hacim (sınıfa göre şekil)
   ↓
-Nesne tespiti
+Kütle aralığı (sınıf başına boş / dolu yoğunluk)
   ↓
-Nesne sınıfı + konumu
+Gereken itme kuvveti ↔ robotun itme kapasitesi
   ↓
-Görsel itilebilirlik tahmini
-  ↓
-PUSH / AVOID
+PUSH / AVOID / BELİRSİZ
 ```
 
 - Robot nesneyi itilebilir olarak değerlendirirse ön gövdesi/tamponuyla nesneyi iterek yoluna devam edecektir (PUSH).
@@ -72,7 +71,8 @@ Raspberry Pi ayarları, firmware derleme/yükleme ve kalibrasyon: [kurulum](docs
 
 - [Proje tanımı](docs/project-brief.md): kapsam ve başarı ölçütleri
 - [Sistem mimarisi](docs/architecture.md): modüller ve davranış akışı
-- [Yol haritası](docs/roadmap.md): Faz 1A–2D geliştirme planı
+- [Yol haritası](docs/roadmap.md): Faz 1A–2E geliştirme planı
+- [Faz 2 algı](docs/perception.md): kamera + mesafe sensörüyle boyut, ağırlık ve itilebilirlik tahmini
 - [Donanım](docs/hardware.md): kesinleşmiş ve TBD donanım listesi
 - [İlerleme durumu](docs/progress.md): tamamlananlar ve sıradakiler
 - [Kurulum](docs/setup.md): Pi ayarları, firmware, kalibrasyon, ilk ayağa kalkma
