@@ -32,7 +32,11 @@ Her servo için önce -90 dereceye getirip kaydedersiniz, sonra +90 dereceye
 getirip kaydedersiniz; araç bu iki darbeyi (ve orta nokta olarak ortalamalarını)
 saklar ve bir sonraki servoya geçer.
 
-Çalıştırma:  python3 calibrate.py            [--port /dev/ttyAMA0] [--channels 0 1 2]
+Servo ±90'a ulaşamıyorsa (ör. bracket mile birkaç diş kaymış takıldıysa)
+`--angle 45` ile -45/+45 derecede ölçün; araç sonucu ±90'a doğrusal olarak
+uzatıp kaydeder.
+
+Çalıştırma:  python3 calibrate.py            [--port /dev/ttyAMA0] [--channels 0 1 2] [--angle 45]
 """
 
 from __future__ import annotations
@@ -65,7 +69,6 @@ class ServoCalibrator:
     """Mantıksal kanal listesi üzerinde klavyeyle jog yapılan bir kalibrasyon oturumunu yürütür."""
 
     PHASES = ("min", "max")
-    PHASE_LABEL = {"min": "-90 deg", "max": "+90 deg"}
 
     def __init__(
         self,
@@ -76,8 +79,13 @@ class ServoCalibrator:
         min_pulse=500,
         max_pulse=2500,
         start_pulse=None,
+        angle=90.0,
     ):
         self.client = client
+        # Referans açı: servo ±90'a ulaşamıyorsa (ör. bracket mile kaymış takıldıysa)
+        # daha küçük bir açıda ölçülür ve sonuç ±90'a doğrusal olarak uzatılır
+        self.angle = float(angle)
+        self.PHASE_LABEL = {"min": f"-{self.angle:g} deg", "max": f"+{self.angle:g} deg"}
         self.channels = list(channels)
         self.small_step = small_step
         self.large_step = large_step
@@ -147,9 +155,13 @@ class ServoCalibrator:
         # Darbeleri referans açı sırasında tutun: [-90, orta, +90]. SIRALAMAYIN;
         # darbesi açıyla birlikte azalan bir servoda darbe@-90 > darbe@+90 olması
         # normaldir ve kartın kalibrasyonu onu her iki durumda da doğru eşler.
-        lo = self.captured["min"]  # -90 derecedeki darbe
-        hi = self.captured["max"]  # +90 derecedeki darbe
+        lo = self.captured["min"]  # -angle derecedeki darbe
+        hi = self.captured["max"]  # +angle derecedeki darbe
         mid = (lo + hi) / 2.0  # 0 derecedeki darbe
+        if self.angle != 90.0:  # ±angle ölçümünü ±90'a doğrusal uzat
+            scale = 90.0 / self.angle
+            lo = mid + (lo - mid) * scale
+            hi = mid + (hi - mid) * scale
         self.results[self.channel] = [int(round(lo)), int(round(mid)), int(round(hi))]
         self._release()
         print()  # bitirilen servonun satırı ekranda kalsın
@@ -280,8 +292,18 @@ def main() -> None:
     ap.add_argument("--large-step", "-l", type=int, default=50)
     ap.add_argument("--min-pulse", "-u", type=int, default=500)
     ap.add_argument("--max-pulse", "-U", type=int, default=2500)
+    ap.add_argument(
+        "--angle",
+        "-a",
+        type=float,
+        default=90.0,
+        help="reference angle in degrees (20..90). Below 90 the servo is set to "
+        "-angle/+angle and the result is extrapolated linearly to -90/+90.",
+    )
     ap.add_argument("--no-save", action="store_true")
     args = ap.parse_args()
+    if not 20.0 <= args.angle <= 90.0:
+        ap.error("--angle must be between 20 and 90 degrees")
 
     with open(args.config) as f:
         cfg = yaml_rt.load(f)
@@ -303,6 +325,7 @@ def main() -> None:
         large_step=args.large_step,
         min_pulse=args.min_pulse,
         max_pulse=args.max_pulse,
+        angle=args.angle,
     )
     cal.run()
 

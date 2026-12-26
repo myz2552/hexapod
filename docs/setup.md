@@ -138,6 +138,7 @@ Horn'un mile hangi dişte takıldığını bilmek gerekmez: 0°, bracket'in ger�
 ```bash
 python controller/calibrate.py               # 18 servo
 python controller/calibrate.py --channels 0 1 2   # yalnızca front_right
+python controller/calibrate.py --channels 0 3 6 --angle 45   # servo ±90'a ulaşamıyorsa: ±45'te ölç, ±90'a uzatılır
 ```
 
 | Tuş | İşlev |
