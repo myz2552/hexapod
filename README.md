@@ -93,4 +93,4 @@ software/      Pi tarafı kendi yazılımımız: bringup, Faz 2'de vision ve dec
 
 ## Durum
 
-Mekanik montaj ve elektrik bağlantıları tamamlandı. 18 servo kalibre edildi, her servo ayrı ayrı kontrol edilebiliyor ve robot ayağa kalkabiliyor. Sırada tripod ve wave yürüyüş testleri ile karşılaştırma var. Yürüyüş yazılımı upstream'den hazır gelir, ancak bu robotta henüz yürüyüşle doğrulanmamıştır. YOLO ve PUSH/AVOID davranışları henüz uygulanmamıştır. Ayrıntılar: [ilerleme durumu](docs/progress.md).
+**Faz 1 tamamlandı (28 Aralık 2026).** Robot monte edildi, 18 servo kalibre edildi; robot ayağa kalkıyor, tripod ve wave yürüyüşleriyle yürüyor ve oturuyor. Faz 1'in final raporu (Türkçe ve Almanca) ve sunumu [docs/teslimler/](docs/teslimler/) altında. Sırada Faz 2: kamera, YOLO, mesafe sensörü ve itilebilirlik kararı ([docs/perception.md](docs/perception.md)). Açık konular ve ayrıntılar: [ilerleme durumu](docs/progress.md).

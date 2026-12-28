@@ -24,7 +24,7 @@ Upstream firmware UART1'i kullanır: GP20 (TX) ve GP21 (RX). Bu pinler Servo 204
 | Raspberry Pi 5 | Servo 2040 | Not |
 | --- | --- | --- |
 | Pin 4 (5V) | 5V pini | Servo 2040'ın lojik beslemesi |
-| Pin 6 (GND) | GND | Ortak GND |
+| Pin 9 (GND) | GND | Ortak GND |
 | Pin 8 (GPIO14, TXD) | GP21 / Qw/ST SCL (RX) | |
 | Pin 10 (GPIO15, RXD) | GP20 / Qw/ST SDA (TX) | |
 

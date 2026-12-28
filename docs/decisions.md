@@ -283,3 +283,25 @@ Sonuç:
 - Görüntü nesnenin içini göstermediği için kütle tek değer değil, aralıktır; boş/dolu belirsizliği fiziksel doğrulamayla giderilir.
 - COCO sınıfları test nesnelerini karşılamazsa özel veri setiyle eğitim yeniden değerlendirilir.
 - Ayrıntı: [perception.md](perception.md).
+
+## 2026-12-28: Metal rulman yerine plastik burç
+
+Durum: Kabul edildi (2026-12-25 tarihli rulman yataklama kararının yerine geçer)
+
+Bağlam:
+`servo_mod` kapaklarındaki F686ZZ metal rulmanlar, servo kartına yapıştırılan elektrik bandına rağmen karta temas edip kısa devre yaptı. Bazı servolar sinyale tepki vermedi; sağ ön tibia servosunun konum geri beslemesi bozuldu.
+
+Karar:
+Rulmanlar çıkarıldı. Yerine aynı yuvaya oturan, elektriği iletmeyen, flanşlı bir plastik burç kullanılır (`hardware/CAD/modified/servo_burc.stl`): gövde Ø13 mm, iç delik Ø6,3 mm, flanş Ø17 × 1,2 mm, gövde boyu 2 mm.
+
+Sonuç:
+- Kısa devre riski ortadan kalktı.
+- Plastik–plastik sürtünme torku yaklaşık 0,1 kg·cm, MG996R torkunun (~10 kg·cm) yaklaşık %1'i; eklem hareketini fark edilir ölçüde zorlaştırmaz.
+- Daha düşük sürtünme istenirse aynı ölçüde (686) cam bilyeli POM plastik rulmana geçilebilir.
+
+## 2026-12-28: Faz 1 tamamlandı
+
+Durum: Kabul edildi
+
+Robot ayağa kalkıyor, tripod ve wave yürüyüşleriyle yürüyor ve oturuyor. Final raporu (TR/DE) ve sunumu `docs/teslimler/` altında. Yürüyüş ölçümleri ve bozuk servonun değişimi Faz 2'ye paralel olarak tamamlanacak (bkz. [progress.md](progress.md#açık-konular)).
+

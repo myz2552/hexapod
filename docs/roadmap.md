@@ -20,7 +20,7 @@ Faz 2E  Deneysel karşılaştırma
 
 Faz 1'de firmware, yürüyüş ve IK upstream'den hazır gelir (bkz. [architecture.md](architecture.md)). Faz 1'in işi doğru kurulum, kalibrasyon, ölçüm ve karşılaştırmadır.
 
-Güncel durum: [progress.md](progress.md).
+**Faz 1 (1A–1C) 28 Aralık 2026’da tamamlandı.** Sıradaki: Faz 2A. Güncel durum: [progress.md](progress.md).
 
 ## Faz 1A – Elektronik Devreye Alma ve Tek Bacak
 

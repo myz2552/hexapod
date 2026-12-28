@@ -6,6 +6,7 @@ Bu klasördeki parçalar [ggldnl/H-0996-Hardware](https://github.com/ggldnl/H-09
 | --- | --- | --- | --- |
 | `battery_mount_delikli.stl` | `CAD/stl/parts/battery_mount.stl` | 1 | Taban plakasına iki adet 35 × 15 mm pencere açıldı |
 | `ayak.stl` | Yeni parça | 6 | Tibia ucuna geçen ayak kapağı |
+| `servo_burc.stl` | Yeni parça | 18 | `servo_mod` kapağındaki F686ZZ rulmanın yerine geçen plastik burç |
 
 ## battery_mount_delikli
 
@@ -24,3 +25,14 @@ Upstream tasarımda tibia ucu doğrudan zemine basar. Ayak kapağı tibia ucuna 
 - Dış ölçü 13,8 × 13,5 × 15 mm. İç yuvanın ağzı yaklaşık 10,5 × 10,3 mm'dir ve içe doğru daralır.
 - Malzeme: PETG.
 - Kaymaması için her ayağın altına çift taraflı bant yapıştırıldı.
+
+## servo_burc
+
+Metal F686ZZ rulman, servo kartına temas edip kısa devre yaptığı için yerine bu plastik burç kullanılır (bkz. [docs/decisions.md](../../../docs/decisions.md), 2026-12-28).
+
+- Flanşlı halka: gövde Ø13 mm × 2 mm (kapaktaki rulman yuvasına oturur), flanş Ø17 × 1,2 mm (kapağın dış yüzüne yaslanır).
+- İç delik Ø6,3 mm: eklem pimi (6 mm) içinde döner, her tarafta yaklaşık 0,15 mm boşluk.
+- Gövde boyu kapak et kalınlığıyla sınırlıdır; burç servo kartına uzanmaz.
+- Delik ağzında 0,3 mm, gövde ucunda 0,4 mm pah.
+- Baskı: flanş tablaya gelecek şekilde, destek gerekmez; PETG, %100 doluluk önerilir.
+
